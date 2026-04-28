@@ -1,0 +1,52 @@
+import os
+cont_Invalidos = 0 
+ddi = 0
+array_invalidos =[]
+array_telefones = []
+cont_validos = 0
+cont_nome = 0
+
+
+
+#ADICIONAR A LISTA DESEJADA NA MESMA PASTA DESSE ARQUIVO E SUBSTITUIR "Fevereiropensionista.csv" PELO NOME DO SEU ARQUIVO
+with open ("Fevereiropensionista.csv","r", encoding="utf-8") as arquivo:
+    
+    for linha in arquivo:
+        excel = linha.strip().split(";")
+        #SCRIPT QUE VALIDA TAMANHO DO PRIMEIRO NOME PARA ELIMINAR
+        '''if len(excel) < 2:
+            continue 
+        nome_lista = excel[1].strip().split(" ")
+        nome = nome_lista[0]
+        if len(nome) <=3:
+            print("Esse nome tem menos que 3 caracteres")
+            cont_nome+=1
+        print(f"esse é a variavle nome {nome}")'''
+        numero_limpo = "".join(caractere for caractere in excel[0] if caractere.isdigit())
+        if not numero_limpo:
+            continue
+        if len(numero_limpo) < 10 or len(numero_limpo) > 11:
+            cont_Invalidos +=1
+            array_invalidos.append(numero_limpo)
+        else:
+            ddi = "55"+numero_limpo
+            cont_validos +=1
+            array_telefones.append(ddi)
+            print(ddi)
+
+
+print(f"Nomes menores: {cont_nome}")
+print(f"\nQTD de invalidos: {cont_Invalidos}\n")
+print(f"Números invalidos> {array_invalidos}\n")
+print(f"Contagem de números totais {cont_validos}")
+
+planilha_atualizada = "planilha_atualizada.csv"
+
+existe = os.path.exists(planilha_atualizada)
+with open(planilha_atualizada, "a", encoding="UTF-8") as planilha:
+    if not existe:
+        planilha.write("TELEFONE\n")
+    for tel in array_telefones:
+        linhas_csv = f"{tel}\n"
+        planilha.write(linhas_csv)
+    print("Planilha atualizada!")
